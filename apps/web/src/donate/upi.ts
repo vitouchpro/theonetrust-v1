@@ -1,6 +1,5 @@
 import { createContext, useContext } from 'react';
 import { formatInr, PAISE_PER_RUPEE, type Paise } from '@theonetrust/contracts';
-import { TRUST_FACTS } from '../config/trust-facts.ts';
 import type { UiLang } from '../components/ui/ui-strings.ts';
 import { useDonateClient } from './donate-client.ts';
 
@@ -13,10 +12,14 @@ export interface UpiPayee {
   /** UPI ID (VPA), e.g. trustname@okaxis. */
   vpa: string;
   /** Name the donor's UPI app shows for this account — must be the trust's account name. */
-  payeeName: string | null;
+  payeeName: string;
 }
 
-/** NPCI VPA shape: handle@psp. Anything else is ignored, so a typo never becomes a live QR. */
+/**
+ * NPCI VPA shape: handle@psp. This blocks malformed values (and anything that could inject extra
+ * link parameters) but cannot catch a typo that still looks like a UPI ID — so the payee name is
+ * required and always shown for the donor to check, and the release gate pays ₹1 to the QR.
+ */
 export const UPI_VPA = /^[a-zA-Z0-9][a-zA-Z0-9._-]{1,254}@[a-zA-Z][a-zA-Z0-9.-]{1,63}$/;
 
 /** Most banks cap one UPI payment at ₹1,00,000; above it the amount is left for the donor. */
@@ -26,16 +29,16 @@ const NAME_MAX = 60;
 
 /**
  * Reads the trust's UPI account from build settings (Vercel → Environment Variables):
- * VITE_UPI_VPA (required) and VITE_UPI_PAYEE_NAME (optional). Public by design — it is printed
- * on the QR — but set only by the owner. Invalid or missing → null, and the QR is not shown.
+ * VITE_UPI_VPA and VITE_UPI_PAYEE_NAME, both required. Public by design — they are printed on the
+ * QR — but set only by the owner. Missing or invalid → null, and no QR is shown.
  */
 export function readUpiPayee(
   env: { VITE_UPI_VPA?: string; VITE_UPI_PAYEE_NAME?: string } = import.meta.env,
 ): UpiPayee | null {
   const vpa = env.VITE_UPI_VPA?.trim() ?? '';
-  if (!UPI_VPA.test(vpa)) return null;
   const name = env.VITE_UPI_PAYEE_NAME?.trim().replace(/\s+/g, ' ') ?? '';
-  return { vpa, payeeName: name && name.length <= NAME_MAX ? name : null };
+  if (!UPI_VPA.test(vpa) || !name || name.length > NAME_MAX) return null;
+  return { vpa, payeeName: name };
 }
 
 /** Amount as UPI expects it: rupees with two decimals ("100.00"). */
@@ -50,7 +53,7 @@ export function upiAmount(paise: Paise): string {
 export function upiPayUri(payee: UpiPayee, amountPaise: Paise | null, note: string): string {
   const params = new URLSearchParams({
     pa: payee.vpa,
-    pn: payee.payeeName ?? TRUST_FACTS.siteName,
+    pn: payee.payeeName,
     cu: 'INR',
     tn: note,
   });

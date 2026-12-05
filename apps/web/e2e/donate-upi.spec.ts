@@ -6,7 +6,7 @@ import { expect, test } from './fixtures/guard.ts';
  * clearly fake UPI ID (playwright.config.ts) and window.__donateMock = 'off'. The auto bug
  * detector (console, network, overflow, axe) runs on every test.
  */
-const VPA = 'e2e-test-trust@upi';
+const VPA = 'e2e-test-trust@example';
 
 const T = {
   en: {
@@ -56,7 +56,7 @@ for (const lang of ['en', 'ta'] as const) {
     // Hidden on computers (they scan the QR), so look it up by its link, not by role.
     const open = panel.locator('a[href^="upi://"]');
     await expect(open).toHaveText(t.openApp);
-    await expect(open).toHaveAttribute('href', /^upi:\/\/pay\?pa=e2e-test-trust@upi&/);
+    await expect(open).toHaveAttribute('href', /^upi:\/\/pay\?pa=e2e-test-trust@example&/);
     const wa = panel.getByRole('link', { name: t.whatsapp });
     await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
     // The home page talks about the QR, not about card or netbanking through Cashfree.

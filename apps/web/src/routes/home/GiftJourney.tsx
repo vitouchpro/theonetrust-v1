@@ -116,7 +116,7 @@ export function GiftJourney({ content }: { content: LandingContent }) {
                 <span className="hp-step__num" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                {i === PAY_STEP && mode !== 'closed' && animate && on && (
+                {i === PAY_STEP && mode === 'online' && animate && on && (
                   <span className="hp-confetti" aria-hidden="true">
                     {Array.from({ length: CONFETTI }, (_, n) => (
                       <i
@@ -132,7 +132,7 @@ export function GiftJourney({ content }: { content: LandingContent }) {
                     ))}
                   </span>
                 )}
-                {i === PAY_STEP && mode !== 'closed' && (
+                {i === PAY_STEP && mode === 'online' && (
                   <span className="hp-step__paid" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="16" height="16" focusable="false">
                       <path d="M5 12.5 10 17 19 7" />
@@ -141,7 +141,7 @@ export function GiftJourney({ content }: { content: LandingContent }) {
                   </span>
                 )}
                 <h3 className="hp-step__title">
-                  {s.title[lang]}
+                  {(mode === 'online' ? s.title : (s.titleByMode?.[mode] ?? s.title))[lang]}
                   {i === STEPS.length - 1 && (
                     <span className="hp-step__thanks" aria-hidden="true">
                       <ThanksIcon />

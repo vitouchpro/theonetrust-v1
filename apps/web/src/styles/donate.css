@@ -89,7 +89,7 @@
 
 .donate__qr-frame {
   justify-self: center;
-  width: min(100%, 15rem);
+  width: min(100%, var(--size-qr));
   padding: var(--space-2);
   border: var(--border-width) solid var(--color-border-subtle);
   border-radius: var(--radius-md);
@@ -100,6 +100,8 @@
   display: block;
   width: 100%;
   height: auto;
+  /* High-contrast themes must not recolour the QR, or phones cannot read it. */
+  forced-color-adjust: none;
 }
 
 .donate__qr-bg {
@@ -112,7 +114,8 @@
 
 /* The upi:// link opens an app only on phones; on a computer the donor scans the QR instead. */
 @media (hover: hover) and (pointer: fine) {
-  .donate__upi-open {
+  .donate__upi-open,
+  .donate__upi-phone {
     display: none;
   }
 }
@@ -140,8 +143,8 @@
   overflow-wrap: anywhere;
 }
 
-.donate__upi-copied:empty {
-  display: none;
+.donate__upi-copied {
+  flex-basis: 100%;
 }
 
 .donate__subheading {

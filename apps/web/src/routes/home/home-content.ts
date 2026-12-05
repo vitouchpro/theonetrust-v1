@@ -17,7 +17,8 @@ export interface ExploreTab {
 export interface Step {
   title: Bilingual;
   body: Bilingual;
-  /** Body while online payments are off: UPI QR or contact only (#160). */
+  /** Title and body while online payments are off: UPI QR or contact only (#160). */
+  titleByMode?: Partial<Record<'upi' | 'closed', Bilingual>>;
   byMode?: Partial<Record<'upi' | 'closed', Bilingual>>;
 }
 
@@ -161,6 +162,9 @@ export const STEPS: Step[] = [
   },
   {
     title: { en: 'Pay securely', ta: 'பாதுகாப்பாகச் செலுத்தலாம்' },
+    titleByMode: {
+      closed: { en: 'Contact the trust', ta: 'அறக்கட்டளையைத் தொடர்பு கொள்ளலாம்' },
+    },
     body: {
       en: 'UPI, card or netbanking through Cashfree.',
       ta: 'Cashfree வழியாக UPI, கார்டு, நெட்பேங்கிங்.',

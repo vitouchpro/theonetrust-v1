@@ -240,6 +240,10 @@ export const PROOF_CONTENT: ProofContent = {
           ta: 'ஆம். நன்கொடைப் பகுதியில் ஒரு தேவையைத் தேர்வு செய்யலாம் — அல்லது பொது நிதிக்கு “அதிகம் தேவைப்படும் இடத்துக்கு” என்பதைத் தேர்வு செய்யலாம். நீங்கள் தேர்வு செய்தது உங்கள் நன்கொடையுடன் பதிவாகும்.',
         },
         answerByMode: {
+          closed: {
+            en: 'Yes. When you call or WhatsApp us to give, tell us the need — or “where it’s needed most” for the general fund.',
+            ta: 'ஆம். கொடுப்பதற்காக எங்களை அழைக்கும்போது அல்லது WhatsApp செய்யும்போது, எந்தத் தேவைக்கு என்று சொல்லலாம் — அல்லது பொது நிதிக்கு “அதிகம் தேவைப்படும் இடத்துக்கு” என்று சொல்லலாம்.',
+          },
           upi: {
             en: 'Yes. When you send us the UPI reference on WhatsApp, tell us the need — or say “where it’s needed most” for the general fund. We note it with your gift.',
             ta: 'ஆம். UPI குறிப்பு எண்ணை WhatsApp-இல் அனுப்பும்போது, எந்தத் தேவைக்கு என்று சொல்லலாம் — அல்லது பொது நிதிக்கு “அதிகம் தேவைப்படும் இடத்துக்கு” என்று சொல்லலாம். அதை உங்கள் நன்கொடையுடன் குறித்துக்கொள்வோம்.',
@@ -258,6 +262,10 @@ export const PROOF_CONTENT: ProofContent = {
           ta: 'உங்கள் பணம் வந்தது உறுதியான உடனே — அதற்கு முன் இல்லை. நன்கொடைப் பகுதியிலேயே உங்கள் ஒப்புகைக்கான இணைப்பு வரும் (அங்கே காட்டும் குறைந்த தொகைக்கு மேல் கொடுத்தால்). மின்னஞ்சல் கொடுத்திருந்தால் அதையும் அனுப்புவோம்.',
         },
         answerByMode: {
+          closed: {
+            en: 'After the money reaches the trust — never before. We send it on WhatsApp or by email.',
+            ta: 'பணம் அறக்கட்டளைக்கு வந்த பிறகுதான் — அதற்கு முன் இல்லை. ஒப்புகையை WhatsApp-இலோ மின்னஞ்சலிலோ அனுப்புவோம்.',
+          },
           upi: {
             en: 'After the money shows in the trust’s bank account — never before. Send us the amount and the UPI reference number (UTR) on WhatsApp, and we send your acknowledgement there or by email.',
             ta: 'பணம் அறக்கட்டளையின் வங்கிக் கணக்கில் வந்த பிறகுதான் — அதற்கு முன் இல்லை. தொகையையும் UPI குறிப்பு எண்ணையும் (UTR) WhatsApp-இல் அனுப்பினால், ஒப்புகையை அங்கேயோ மின்னஞ்சலிலோ அனுப்புவோம்.',
@@ -276,6 +284,10 @@ export const PROOF_CONTENT: ProofContent = {
           ta: 'பணம் வந்தது என்று பணம் செலுத்தும் நிறுவனத்திடம் நாங்கள் சரிபார்த்த பிறகே நன்கொடை கணக்கில் சேரும். “இன்னும் உறுதியாகவில்லை” என்று காட்டினால், “மீண்டும் சரிபார்க்க” என்பதை அழுத்தலாம்; மறுபடி பணம் செலுத்தத் தேவையில்லை. உங்கள் கணக்கிலிருந்து பணம் போய், செலுத்துதல் தோல்வியடைந்தால், பொதுவாக உங்கள் வங்கியே அதைத் திருப்பித் தந்துவிடும். அப்படித் திரும்ப வரவில்லை என்றால், தேதியையும் தொகையையும் சொல்லி எங்களைத் தொடர்பு கொள்ளலாம்.',
         },
         answerByMode: {
+          closed: {
+            en: 'Online payments are not switched on yet, so no payment is made on this site. If you paid the trust another way and are not sure it arrived, call or WhatsApp us with the date and amount.',
+            ta: 'இணையம் வழியாகப் பணம் செலுத்தும் வசதி இன்னும் தொடங்கவில்லை; அதனால் இந்தத் தளத்தில் எந்தப் பணமும் செலுத்தப்படுவதில்லை. வேறு வழியில் அறக்கட்டளைக்குப் பணம் அனுப்பி, அது வந்ததா என்று சந்தேகம் இருந்தால், தேதியையும் தொகையையும் சொல்லி எங்களை அழைக்கலாம் அல்லது WhatsApp செய்யலாம்.',
+          },
           upi: {
             en: 'A gift counts once it shows in the trust’s bank account. If your UPI app says pending, wait for it to finish and do not pay a second time. If money left your account but the payment failed, your bank normally returns it automatically. If not, contact us with the date, amount and UPI reference number.',
             ta: 'பணம் அறக்கட்டளையின் வங்கிக் கணக்கில் வந்த பிறகே நன்கொடை கணக்கில் சேரும். உங்கள் UPI செயலி “pending” என்று காட்டினால், அது முடியும் வரை காத்திருக்கலாம்; மறுபடி பணம் செலுத்தத் தேவையில்லை. உங்கள் கணக்கிலிருந்து பணம் போய், செலுத்துதல் தோல்வியடைந்தால், பொதுவாக உங்கள் வங்கியே அதைத் திருப்பித் தந்துவிடும். அப்படி வரவில்லை என்றால், தேதி, தொகை, UPI குறிப்பு எண்ணுடன் எங்களைத் தொடர்பு கொள்ளலாம்.',
@@ -291,6 +303,10 @@ export const PROOF_CONTENT: ProofContent = {
           ta: 'வங்கிகளும் UPI செயலிகளும் தங்களுக்கென்று ஒரு வரம்பு வைத்திருக்கின்றன. பொதுவாக ஒரு முறைக்கு ₹1 லட்சம் வரை அனுப்பலாம்; சில வங்கிகள் இதைவிடக் குறைவாக வைத்திருக்கும். புதிதாக UPI தொடங்கியவர்கள் முதல் 24 மணி நேரத்தில் பெரும்பாலும் ₹5,000 வரை மட்டுமே அனுப்ப முடியும். சின்னத் தொகையாக அனுப்பிப் பார்க்கலாம், அல்லது கார்டு / நெட்பேங்கிங் மூலம் செலுத்தலாம், இல்லையென்றால் கொஞ்சம் கழித்து மறுபடி முயற்சிக்கலாம்.',
         },
         answerByMode: {
+          closed: {
+            en: 'Banks and UPI apps set their own limits. The usual limit is ₹1 lakh per payment, but some banks set a lower limit, and new UPI users can often send only ₹5,000 in their first 24 hours. Try a smaller amount, or try again later.',
+            ta: 'வங்கிகளும் UPI செயலிகளும் தங்களுக்கென்று ஒரு வரம்பு வைத்திருக்கின்றன. பொதுவாக ஒரு முறைக்கு ₹1 லட்சம் வரை அனுப்பலாம்; சில வங்கிகள் இதைவிடக் குறைவாக வைத்திருக்கும். புதிதாக UPI தொடங்கியவர்கள் முதல் 24 மணி நேரத்தில் பெரும்பாலும் ₹5,000 வரை மட்டுமே அனுப்ப முடியும். சின்னத் தொகையாக அனுப்பிப் பார்க்கலாம், அல்லது கொஞ்சம் கழித்து மறுபடி முயற்சிக்கலாம்.',
+          },
           upi: {
             en: 'Banks and UPI apps set their own limits. The usual limit is ₹1 lakh per payment, but some banks set a lower limit, and new UPI users can often send only ₹5,000 in their first 24 hours. Try a smaller amount, or try again later.',
             ta: 'வங்கிகளும் UPI செயலிகளும் தங்களுக்கென்று ஒரு வரம்பு வைத்திருக்கின்றன. பொதுவாக ஒரு முறைக்கு ₹1 லட்சம் வரை அனுப்பலாம்; சில வங்கிகள் இதைவிடக் குறைவாக வைத்திருக்கும். புதிதாக UPI தொடங்கியவர்கள் முதல் 24 மணி நேரத்தில் பெரும்பாலும் ₹5,000 வரை மட்டுமே அனுப்ப முடியும். சின்னத் தொகையாக அனுப்பிப் பார்க்கலாம், அல்லது கொஞ்சம் கழித்து மறுபடி முயற்சிக்கலாம்.',
@@ -309,6 +325,10 @@ export const PROOF_CONTENT: ProofContent = {
           ta: 'பொதுவாக நன்கொடை திருப்பித் தரப்படாது. ஆனால் ஒரே நன்கொடைக்கு இரண்டு முறை பணம் எடுக்கப்பட்டிருந்தால், தொகையைத் தவறாகப் போட்டிருந்தால், அல்லது உங்கள் அனுமதி இல்லாமல் பணம் செலுத்தப்பட்டிருந்தால் திருப்பித் தருவோம். தேதி, தொகை, பணம் செலுத்திய குறிப்பு எண்ணுடன் எங்களைத் தொடர்பு கொள்ளலாம்; பணம் Cashfree வழியாக நீங்கள் செலுத்திய அதே முறைக்குத் திரும்ப வரும். முழு விவரம் பணம் திருப்பித் தருதல் கொள்கையில் உள்ளது.',
         },
         answerByMode: {
+          closed: {
+            en: 'Donations are normally not refunded. We do refund if you were charged twice, entered a wrong amount by mistake, or the payment was made without your permission. Contact us with the date, amount and payment reference; the refund goes back to the account you paid from. The refund policy has the details.',
+            ta: 'பொதுவாக நன்கொடை திருப்பித் தரப்படாது. ஆனால் இரண்டு முறை பணம் போயிருந்தால், தொகையைத் தவறாகப் போட்டிருந்தால், அல்லது உங்கள் அனுமதி இல்லாமல் பணம் செலுத்தப்பட்டிருந்தால் திருப்பித் தருவோம். தேதி, தொகை, பணம் செலுத்திய குறிப்பு எண்ணுடன் எங்களைத் தொடர்பு கொள்ளலாம்; பணம் நீங்கள் செலுத்திய அதே கணக்குக்குத் திரும்ப வரும். முழு விவரம் பணம் திருப்பித் தருதல் கொள்கையில் உள்ளது.',
+          },
           upi: {
             en: 'Donations are normally not refunded. We do refund if you were charged twice, entered a wrong amount by mistake, or the payment was made without your permission. Contact us with the date, amount and UPI reference number; the refund goes back to the account you paid from. The refund policy has the details.',
             ta: 'பொதுவாக நன்கொடை திருப்பித் தரப்படாது. ஆனால் இரண்டு முறை பணம் போயிருந்தால், தொகையைத் தவறாகப் போட்டிருந்தால், அல்லது உங்கள் அனுமதி இல்லாமல் பணம் செலுத்தப்பட்டிருந்தால் திருப்பித் தருவோம். தேதி, தொகை, UPI குறிப்பு எண்ணுடன் எங்களைத் தொடர்பு கொள்ளலாம்; பணம் நீங்கள் செலுத்திய அதே கணக்குக்குத் திரும்ப வரும். முழு விவரம் பணம் திருப்பித் தருதல் கொள்கையில் உள்ளது.',
@@ -363,6 +383,10 @@ export const PROOF_CONTENT: ProofContent = {
           ta: 'ஆம். உங்கள் பெயரையும் தொடர்பு விவரங்களையும் உங்கள் நன்கொடை அல்லது கோரிக்கைக்கு மட்டுமே — ஒப்புகை அனுப்பவும், அதைப் பற்றி உங்களிடம் பேசவும் — பயன்படுத்துவோம். அவற்றை யாருக்கும் காட்டுவதும் இல்லை, விற்பதும் இல்லை. பணம் செலுத்துதலை Cashfree கவனித்துக்கொள்கிறது; உங்கள் கார்டு விவரங்களையோ UPI PIN-ஐயோ நாங்கள் பார்ப்பதில்லை. முழு விவரம் தனியுரிமைக் கொள்கையில் உள்ளது.',
         },
         answerByMode: {
+          closed: {
+            en: 'Yes. Your name and contact details are used only for your donation or request — to send your acknowledgement and to contact you about it. They are never shown publicly or sold. The privacy policy has the details.',
+            ta: 'ஆம். உங்கள் பெயரையும் தொடர்பு விவரங்களையும் உங்கள் நன்கொடை அல்லது கோரிக்கைக்கு மட்டுமே — ஒப்புகை அனுப்பவும், அதைப் பற்றி உங்களிடம் பேசவும் — பயன்படுத்துவோம். யாருக்கும் காட்டுவதும் இல்லை, விற்பதும் இல்லை. முழு விவரம் தனியுரிமைக் கொள்கையில் உள்ளது.',
+          },
           upi: {
             en: 'Yes. You pay in your own UPI app, so we never see your bank details or UPI PIN. What you send us on WhatsApp — your name, the amount and the UPI reference — is used only to confirm your gift and send your acknowledgement. It is never shown publicly or sold. The privacy policy has the details.',
             ta: 'ஆம். நீங்கள் உங்கள் சொந்த UPI செயலியில்தான் பணம் செலுத்துகிறீர்கள்; உங்கள் வங்கி விவரங்களையோ UPI PIN-ஐயோ நாங்கள் பார்ப்பதில்லை. WhatsApp-இல் நீங்கள் அனுப்பும் பெயர், தொகை, UPI குறிப்பு எண் — இவற்றை உங்கள் நன்கொடையை உறுதி செய்து ஒப்புகை அனுப்ப மட்டுமே பயன்படுத்துவோம். யாருக்கும் காட்டுவதும் இல்லை, விற்பதும் இல்லை. முழு விவரம் தனியுரிமைக் கொள்கையில் உள்ளது.',

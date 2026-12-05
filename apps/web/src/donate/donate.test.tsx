@@ -411,10 +411,10 @@ describe('donate by UPI QR while online payments are off (#160)', () => {
     expect(within(dialog).getByText(en.upiAnyAmount)).toBeVisible();
     await user.click(within(dialog).getByRole('button', { name: en.upiCopy }));
     expect(writeText).toHaveBeenCalledWith('theonetrust@okaxis');
-    expect(await within(dialog).findByRole('status')).toHaveTextContent(en.upiCopied);
+    await waitFor(() => expect(within(dialog).getByRole('status')).toHaveTextContent(en.upiCopied));
   });
 
-  it('a failed copy says nothing wrong; the UPI ID stays on screen', async () => {
+  it('a failed copy never says "copied"; the UPI ID stays on screen', async () => {
     const user = userEvent.setup();
     Object.defineProperty(navigator, 'clipboard', {
       value: { writeText: vi.fn(async () => Promise.reject(new Error('denied'))) },
@@ -423,6 +423,9 @@ describe('donate by UPI QR while online payments are off (#160)', () => {
     renderAt('/#donate', unavailableDonateClient, payee);
     const dialog = await screen.findByRole('dialog');
     await user.click(within(dialog).getByRole('button', { name: en.upiCopy }));
+    await waitFor(() =>
+      expect(within(dialog).getByRole('status')).toHaveTextContent(en.upiCopyFailed),
+    );
     expect(within(dialog).queryByText(en.upiCopied)).toBeNull();
     expect(within(dialog).getByText('theonetrust@okaxis')).toBeVisible();
   });
@@ -436,13 +439,51 @@ describe('donate by UPI QR while online payments are off (#160)', () => {
     expect(open.getAttribute('href')).not.toContain('am=');
   });
 
-  it('Tamil: same screen in Tamil; no payee check when the name is not set', async () => {
-    renderAt('/ta/#donate', unavailableDonateClient, { vpa: 'a1@upi', payeeName: null });
+  it('Tamil: same screen in Tamil, with the payee check always shown', async () => {
+    renderAt('/ta/#donate', unavailableDonateClient, { vpa: 'a1@upi', payeeName: 'TRUST $& NAME' });
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByRole('heading', { name: ta.upiTitle })).toBeVisible();
     expect(within(dialog).getByRole('img', { name: /a1@upi/ })).toBeVisible();
     expect(within(dialog).getByRole('link', { name: ta.upiAckWhatsApp })).toBeVisible();
-    expect(within(dialog).queryByText(/செயலியில் “/)).toBeNull();
+    // "$&" in a name is shown as typed (no String.replace patterns).
+    expect(within(dialog).getByText(/“TRUST \$& NAME”/)).toBeVisible();
+  });
+
+  it('the amount can be changed in the pop-up, and the QR follows it', async () => {
+    const user = userEvent.setup();
+    renderAt('/?amount=500#donate', unavailableDonateClient, payee);
+    const dialog = await screen.findByRole('dialog');
+    await user.click(within(dialog).getByRole('radio', { name: '₹100' }));
+    expect(within(dialog).getByText(en.upiAmount.replace('{amount}', '₹100'))).toBeVisible();
+    const open = dialog.querySelector('a[href^="upi://"]')!;
+    expect(open.getAttribute('href')).toMatch(/am=100\.00/);
+  });
+
+  it('a second copy is announced again; a failed copy is announced too', async () => {
+    const user = userEvent.setup();
+    let fail = false;
+    const writeText = vi.fn(async () => (fail ? Promise.reject(new Error('denied')) : undefined));
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    renderAt('/#donate', unavailableDonateClient, payee);
+    const dialog = await screen.findByRole('dialog');
+    const status = within(dialog).getByRole('status');
+    const button = within(dialog).getByRole('button', { name: en.upiCopy });
+    await user.click(button);
+    await waitFor(() => expect(status).toHaveTextContent(en.upiCopied));
+    await user.click(button);
+    await waitFor(() => expect(status).toHaveTextContent(en.upiCopied));
+    expect(writeText).toHaveBeenCalledTimes(2);
+    fail = true;
+    await user.click(button);
+    await waitFor(() => expect(status).toHaveTextContent(en.upiCopyFailed));
+  });
+
+  it('back from Cashfree while payments are off: no QR, never asks to pay again', async () => {
+    renderAt('/?cf_order=TOT-D-ZZZZZZZZZZZZ#donate', unavailableDonateClient, payee);
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByRole('heading', { name: en.returnOffTitle })).toBeVisible();
+    expect(within(dialog).queryByRole('img', { name: /okaxis/ })).toBeNull();
+    expect(within(dialog).getByRole('link', { name: en.closedWhatsApp })).toBeVisible();
   });
 
   it('no UPI ID set: "open soon" with Call and WhatsApp buttons', async () => {

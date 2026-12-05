@@ -237,6 +237,7 @@
   /* ── Controls ─────────────────────────────────────────────────────── */
   --control-height: 3rem; /* 48px, above the 44px touch target */
   --control-height-sm: 2.75rem; /* 44px minimum */
+  --size-qr: 15rem; /* UPI QR: 240px, scannable from a phone at arm's length */
   --control-padding-inline: var(--space-6);
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;

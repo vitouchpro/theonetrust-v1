@@ -151,6 +151,10 @@ export function DonatePanel({ programmes: injected }: { programmes?: Programme[]
   const payee = useUpiPayee();
   const client = useDonateClient();
   const location = useLocation();
+  // A Cashfree return link, or a payment still being checked in this tab, when the panel mounts.
+  const [hadOnlinePayment] = useState(
+    () => returnReference(location.search) !== null || pending.get() !== null,
+  );
   const navigate = useNavigate();
   const { draft, updateDraft } = useDonationDraft();
   const live = usePublicContent(lang);
@@ -516,12 +520,27 @@ export function DonatePanel({ programmes: injected }: { programmes?: Programme[]
 
   const mode = paymentMode(client.acceptsDonations, payee);
 
-  if (mode === 'upi' && payee) {
+  if (mode !== 'online' && hadOnlinePayment) {
+    // Back from Cashfree after online payments were switched off: never ask to pay again here.
+    body = (
+      <>
+        {heading(t.returnOffTitle)}
+        <p>{t.returnOffText}</p>
+        <ContactToGive t={t} />
+      </>
+    );
+  } else if (mode === 'upi' && payee) {
     // Online payments off (#160): the trust's UPI QR. The Cashfree flow below is unchanged.
     body = (
       <>
         {heading(t.upiTitle)}
-        <UpiPanel payee={payee} amountPaise={gift} lang={lang} t={t} />
+        <UpiPanel
+          payee={payee}
+          amountPaise={gift}
+          onAmountChange={(value) => updateDraft({ amountPaise: value })}
+          lang={lang}
+          t={t}
+        />
       </>
     );
   } else if (mode === 'closed') {

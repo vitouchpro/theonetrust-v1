@@ -61,7 +61,7 @@ export default defineConfig({
           env: {
             VITE_HELP_ADAPTER: 'mock',
             VITE_DONATE_ADAPTER: 'mock',
-            VITE_UPI_VPA: 'e2e-test-trust@upi',
+            VITE_UPI_VPA: 'e2e-test-trust@example', // no bank uses this handle
             VITE_UPI_PAYEE_NAME: 'E2E TEST TRUST',
           },
           timeout: 120_000,

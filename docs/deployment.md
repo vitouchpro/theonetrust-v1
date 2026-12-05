@@ -41,6 +41,20 @@ Web build environment: `VITE_API_BASE_URL=https://api.theonetrust.in/api/v1`, `V
 `VITE_HELP_ADAPTER=api`. The CSP in `dist/_headers` takes the API origin from this value, so build
 with it set. After the build, `pnpm check:bundle` must pass.
 
+**UPI QR while online payments are off (#160).** If `VITE_DONATE_ADAPTER` is not `api`, the Donate
+pop-up shows the trust's UPI QR when both of these are set (Vercel → Environment Variables →
+Production, then redeploy):
+
+| Variable              | Value                                                                     |
+| --------------------- | ------------------------------------------------------------------------- |
+| `VITE_UPI_VPA`        | The **trust's** UPI ID, e.g. `trustname@okaxis` (public: it is in the QR) |
+| `VITE_UPI_PAYEE_NAME` | The account name the UPI app shows for that ID — the trust's name only    |
+
+Missing or invalid → no QR; the pop-up shows "open soon" with Call / WhatsApp. The format check
+cannot catch a typo that still looks like a UPI ID, so release-checklist D9 pays ₹1 to the live QR.
+To stop the QR, delete `VITE_UPI_VPA` and redeploy. Never use a personal UPI ID: its owner's name
+shows in every donor's app and the money does not reach the trust's account.
+
 ## 4. Monitoring
 
 - Uptime monitor on `https://api.theonetrust.in/api/v1/health/ready` (200 only when the database

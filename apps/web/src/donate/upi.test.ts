@@ -32,16 +32,24 @@ describe('readUpiPayee (#160)', () => {
     ['two @', 'a@b@c'],
     ['bank starts with a digit', 'trust@1bank'],
   ])('ignores an invalid UPI ID (%s), so no QR is shown', (_case, vpa) => {
-    expect(readUpiPayee(vpa === undefined ? {} : { VITE_UPI_VPA: vpa })).toBeNull();
+    const name = { VITE_UPI_PAYEE_NAME: 'THEONETRUST' };
+    expect(readUpiPayee(vpa === undefined ? name : { ...name, VITE_UPI_VPA: vpa })).toBeNull();
   });
 
-  it('leaves the payee name out when it is empty or too long', () => {
-    expect(readUpiPayee({ VITE_UPI_VPA: 'a1@upi' })?.payeeName).toBeNull();
-    expect(readUpiPayee({ VITE_UPI_VPA: 'a1@upi', VITE_UPI_PAYEE_NAME: 'x'.repeat(61) })).toEqual({
-      vpa: 'a1@upi',
-      payeeName: null,
-    });
+  it('needs the payee name too: without it, or with an over-long one, no QR', () => {
+    expect(readUpiPayee({ VITE_UPI_VPA: 'a1@upi' })).toBeNull();
+    expect(readUpiPayee({ VITE_UPI_VPA: 'a1@upi', VITE_UPI_PAYEE_NAME: '   ' })).toBeNull();
+    expect(
+      readUpiPayee({ VITE_UPI_VPA: 'a1@upi', VITE_UPI_PAYEE_NAME: 'x'.repeat(61) }),
+    ).toBeNull();
   });
+
+  it.each(['a@b&am=99999', 'a@b?x=1', 'a@b%26', 'ab@ok\naxis', 'ab@okaxis#x', 'ab@ok axis'])(
+    'rejects a UPI ID that could add link parameters (%j)',
+    (vpa) => {
+      expect(readUpiPayee({ VITE_UPI_VPA: vpa, VITE_UPI_PAYEE_NAME: 'T' })).toBeNull();
+    },
+  );
 });
 
 describe('upiPayUri', () => {
@@ -64,10 +72,11 @@ describe('upiPayUri', () => {
     expect(params(upiPayUri(payee, UPI_MAX_PAISE, 'n')).get('am')).toBe('100000.00');
   });
 
-  it('uses the site name when no payee name is set, and escapes special characters', () => {
-    const p = params(upiPayUri({ vpa: 'a1@upi', payeeName: null }, null, 'a&b=c'));
-    expect(p.get('pn')).toBe('Theonetrust.in');
+  it('escapes special characters in the name and note', () => {
+    const p = params(upiPayUri({ vpa: 'a1@upi', payeeName: 'A&B $1' }, null, 'a&b=c'));
+    expect(p.get('pn')).toBe('A&B $1');
     expect(p.get('tn')).toBe('a&b=c');
+    expect([...p.keys()]).toEqual(['pa', 'pn', 'cu', 'tn']);
   });
 
   it('upiAmount writes two decimals', () => {
