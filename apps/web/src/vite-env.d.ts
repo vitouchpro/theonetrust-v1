@@ -11,6 +11,10 @@ interface ImportMetaEnv {
   readonly VITE_HELP_ADAPTER?: string;
   /** Donate panel adapter: 'api' (live, #24/#26), 'mock' (dev/e2e only) or 'unavailable'. */
   readonly VITE_DONATE_ADAPTER?: string;
+  /** The trust's UPI ID, shown as a QR while online payments are off (#160). Public; owner-set. */
+  readonly VITE_UPI_VPA?: string;
+  /** Account name the UPI app shows for VITE_UPI_VPA (must be the trust's name, never a person's). */
+  readonly VITE_UPI_PAYEE_NAME?: string;
 }
 
 interface ImportMeta {

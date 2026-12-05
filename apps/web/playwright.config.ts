@@ -57,7 +57,13 @@ export default defineConfig({
           url: BASE_URL,
           reuseExistingServer: !isCI,
           // The Get Help panel uses the mock adapter in e2e; the live default is "unavailable" (#15, #22).
-          env: { VITE_HELP_ADAPTER: 'mock', VITE_DONATE_ADAPTER: 'mock' },
+          // A clearly fake UPI ID lets e2e test the UPI QR shown while payments are off (#160).
+          env: {
+            VITE_HELP_ADAPTER: 'mock',
+            VITE_DONATE_ADAPTER: 'mock',
+            VITE_UPI_VPA: 'e2e-test-trust@upi',
+            VITE_UPI_PAYEE_NAME: 'E2E TEST TRUST',
+          },
           timeout: 120_000,
         },
       }),

@@ -30,6 +30,8 @@ import {
   type CheckoutOutcome,
 } from './donate-client.ts';
 import { TaxOptInFields } from './TaxOptInFields.tsx';
+import { paymentMode, useUpiPayee } from './upi.ts';
+import { ContactToGive, UpiPanel } from './UpiPanel.tsx';
 import {
   DONATE_MESSAGES,
   DONATE_PRESETS_RUPEES,
@@ -146,6 +148,7 @@ function Callout({
 export function DonatePanel({ programmes: injected }: { programmes?: Programme[] }) {
   const lang = useLang();
   const t = DONATE_MESSAGES[lang];
+  const payee = useUpiPayee();
   const client = useDonateClient();
   const location = useLocation();
   const navigate = useNavigate();
@@ -511,11 +514,22 @@ export function DonatePanel({ programmes: injected }: { programmes?: Programme[]
   let body: ReactNode;
   let footer: ReactNode = null;
 
-  if (!client.acceptsDonations) {
+  const mode = paymentMode(client.acceptsDonations, payee);
+
+  if (mode === 'upi' && payee) {
+    // Online payments off (#160): the trust's UPI QR. The Cashfree flow below is unchanged.
+    body = (
+      <>
+        {heading(t.upiTitle)}
+        <UpiPanel payee={payee} amountPaise={gift} lang={lang} t={t} />
+      </>
+    );
+  } else if (mode === 'closed') {
     body = (
       <>
         {heading(t.closedTitle)}
         <p>{t.closedText}</p>
+        <ContactToGive t={t} />
       </>
     );
   } else if (screen === 'confirming') {

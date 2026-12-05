@@ -24,6 +24,7 @@ import {
   type ProofProps,
   type SectionState,
 } from './ProofSections.tsx';
+import { usePaymentMode } from '../../donate/upi.ts';
 import { READY, useDate } from './section-state.ts';
 import { PHOTOS, TAB_PHOTOS, type HomePhoto } from './photos.ts';
 import {
@@ -606,6 +607,7 @@ function Impact({
 // 6 · How it works — numbered steps joined by a line.
 function Donation() {
   const lang = useLang();
+  const mode = usePaymentMode();
   const { updateDraft } = useDonationDraft();
   const locale = lang === 'ta' ? 'ta-IN' : 'en-IN';
   return (
@@ -619,7 +621,15 @@ function Donation() {
               title={T.donateTitle}
               intro={T.donateLead}
             />
-            <p>{T.donateBody[lang]}</p>
+            <p>
+              {
+                (mode === 'upi'
+                  ? T.donateBodyUpi
+                  : mode === 'closed'
+                    ? T.donateBodyClosed
+                    : T.donateBody)[lang]
+              }
+            </p>
             <div className="hp-donate__box">
               <ul className="hp-chips">
                 {DONATE_PRESETS_RUPEES.map((r) => (
@@ -754,6 +764,7 @@ function Faq({
   state: SectionState;
 }) {
   const lang = useLang();
+  const mode = usePaymentMode();
   const items = proof.faq.items.filter((f) => f.confirmed || showDrafts);
   return (
     <section id="faq" className="hp-section hp-tint-sage" aria-labelledby="hp-faq-title">
@@ -782,7 +793,9 @@ function Faq({
                     }}
                   >
                     <summary>{f.question[lang]}</summary>
-                    <p>{f.answer[lang]}</p>
+                    <p>
+                      {(mode === 'online' ? f.answer : (f.answerByMode?.[mode] ?? f.answer))[lang]}
+                    </p>
                     <Draft confirmed={f.confirmed} label={landing.draftLabel} />
                   </details>
                 ))}

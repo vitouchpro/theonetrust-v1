@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import type { LandingContent } from '../../content/landing.ts';
 import { localizedPath } from '../../i18n/lang.ts';
 import { useLang } from '../../i18n/use-lang.ts';
+import { usePaymentMode } from '../../donate/upi.ts';
 import { HOME_TEXT as T, STEPS } from './home-content.ts';
 
 /** Index of the payment step: the confetti bursts there. */
@@ -26,6 +27,7 @@ function canAnimate(): boolean {
  */
 export function GiftJourney({ content }: { content: LandingContent }) {
   const lang = useLang();
+  const mode = usePaymentMode();
   const title = T.howTitle[lang];
   const ref = useRef<HTMLElement>(null);
   // The first render (also the prerendered HTML) shows everything; the animation is set up
@@ -114,7 +116,7 @@ export function GiftJourney({ content }: { content: LandingContent }) {
                 <span className="hp-step__num" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                {i === PAY_STEP && animate && on && (
+                {i === PAY_STEP && mode !== 'closed' && animate && on && (
                   <span className="hp-confetti" aria-hidden="true">
                     {Array.from({ length: CONFETTI }, (_, n) => (
                       <i
@@ -130,7 +132,7 @@ export function GiftJourney({ content }: { content: LandingContent }) {
                     ))}
                   </span>
                 )}
-                {i === PAY_STEP && (
+                {i === PAY_STEP && mode !== 'closed' && (
                   <span className="hp-step__paid" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="16" height="16" focusable="false">
                       <path d="M5 12.5 10 17 19 7" />
@@ -146,7 +148,7 @@ export function GiftJourney({ content }: { content: LandingContent }) {
                     </span>
                   )}
                 </h3>
-                <p>{s.body[lang]}</p>
+                <p>{(mode === 'online' ? s.body : (s.byMode?.[mode] ?? s.body))[lang]}</p>
               </li>
             );
           })}

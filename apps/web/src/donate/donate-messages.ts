@@ -102,6 +102,27 @@ const en = {
   closedTitle: 'Online donations open soon',
   closedText:
     'Online payments are not switched on yet. Please contact the trust to give, or come back soon.',
+  closedCall: 'Call the trust',
+  closedWhatsApp: 'WhatsApp the trust',
+  upiTitle: 'Give by UPI',
+  upiLead:
+    'Scan this QR code with any UPI app — Google Pay, PhonePe, Paytm or your bank’s app. The money goes straight to the trust’s account.',
+  upiAmount: 'Amount: {amount}',
+  upiAnyAmount: 'Type any amount in your UPI app.',
+  upiOverLimit:
+    'UPI usually allows up to ₹1,00,000 in one payment, so the amount is not filled in. You can pay in parts, or contact us for another way to give.',
+  upiPayeeCheck: 'Before you pay, check that your app shows the name “{name}”.',
+  upiQrLabel: 'QR code to give to {name} by UPI. UPI ID: {vpa}.',
+  upiIdLabel: 'UPI ID',
+  upiCopy: 'Copy UPI ID',
+  upiCopied: 'UPI ID copied',
+  upiOpenApp: 'Open UPI app',
+  upiAckTitle: 'After you pay',
+  upiAckText:
+    'This website cannot see UPI payments. To get your acknowledgement, send us the amount, the UPI reference number (UTR) and the name for the acknowledgement on WhatsApp. We confirm the gift when it shows in the trust’s bank account, then send the acknowledgement.',
+  upiAckWhatsApp: 'Send the details on WhatsApp',
+  upiAckMessage:
+    'Hello, I gave to the trust by UPI.\nAmount: {amount}\nUPI reference (UTR): \nName for the acknowledgement: \nCause (optional): ',
   invalidTitle: 'Some details need checking',
   invalidText: 'Please check the amount and your details, then try again.',
   waitTitle: 'Please wait a moment',
@@ -220,6 +241,28 @@ const ta: Record<DonateMessageKey, string> = {
   closedTitle: 'இணையம் வழியாக நன்கொடை கொடுக்கும் வசதி சீக்கிரம் தொடங்கும்',
   closedText:
     'இணையம் வழியாகப் பணம் செலுத்தும் வசதி இன்னும் தொடங்கவில்லை. நன்கொடை கொடுக்க விரும்பினால் அறக்கட்டளையைத் தொடர்பு கொள்ளலாம், அல்லது கொஞ்ச நாள் கழித்து மறுபடி வரலாம்.',
+  closedCall: 'அறக்கட்டளையை அழைக்க',
+  closedWhatsApp: 'அறக்கட்டளைக்கு WhatsApp செய்ய',
+  upiTitle: 'UPI மூலம் நன்கொடை கொடுக்கலாம்',
+  upiLead:
+    'Google Pay, PhonePe, Paytm அல்லது உங்கள் வங்கியின் செயலி — எந்த UPI செயலியிலும் இந்த QR குறியீட்டை ஸ்கேன் செய்யலாம். பணம் நேரடியாக அறக்கட்டளையின் கணக்குக்கே போகும்.',
+  upiAmount: 'தொகை: {amount}',
+  upiAnyAmount: 'உங்கள் UPI செயலியில் எந்தத் தொகையையும் எழுதலாம்.',
+  upiOverLimit:
+    'ஒரே முறையில் UPI மூலம் பொதுவாக ₹1,00,000 வரைதான் அனுப்ப முடியும்; அதனால் தொகை நிரப்பப்படவில்லை. பல முறையாகச் செலுத்தலாம், அல்லது வேறு வழியில் கொடுக்க எங்களைத் தொடர்பு கொள்ளலாம்.',
+  upiPayeeCheck:
+    'பணம் செலுத்தும் முன், உங்கள் செயலியில் “{name}” என்ற பெயர் வருகிறதா என்று பார்த்துக்கொள்ளலாம்.',
+  upiQrLabel: 'UPI மூலம் {name}-க்கு நன்கொடை கொடுக்கும் QR குறியீடு. UPI ID: {vpa}.',
+  upiIdLabel: 'UPI ID',
+  upiCopy: 'UPI ID-ஐ நகலெடுக்க',
+  upiCopied: 'UPI ID நகலெடுக்கப்பட்டது',
+  upiOpenApp: 'UPI செயலியைத் திறக்க',
+  upiAckTitle: 'பணம் செலுத்திய பிறகு',
+  upiAckText:
+    'UPI மூலம் வரும் பணத்தை இந்த இணையதளத்தால் பார்க்க முடியாது. ஒப்புகை பெற, தொகை, UPI குறிப்பு எண் (UTR), ஒப்புகையில் வர வேண்டிய பெயர் — இவற்றை WhatsApp-இல் அனுப்பலாம். பணம் அறக்கட்டளையின் வங்கிக் கணக்கில் வந்ததை உறுதி செய்த பிறகு ஒப்புகை அனுப்புகிறோம்.',
+  upiAckWhatsApp: 'விவரங்களை WhatsApp-இல் அனுப்ப',
+  upiAckMessage:
+    'வணக்கம், அறக்கட்டளைக்கு UPI மூலம் நன்கொடை அனுப்பினேன்.\nதொகை: {amount}\nUPI குறிப்பு எண் (UTR): \nஒப்புகையில் வர வேண்டிய பெயர்: \nஎதற்காக (விருப்பம் இருந்தால்): ',
   invalidTitle: 'சில விவரங்களை ஒருமுறை சரிபார்க்கலாமா?',
   invalidText:
     'தொகையும் உங்கள் விவரங்களும் சரியாக இருக்கிறதா என்று பார்த்து, மறுபடி முயற்சிக்கலாம்.',
