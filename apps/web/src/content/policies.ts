@@ -86,8 +86,8 @@ export const POLICIES: Record<PolicyId, Policy> = {
             'விருப்பப்பட்டால்: ஒப்புகை அனுப்ப மின்னஞ்சல் முகவரி. வரி விலக்கு வசதி இருக்கும்போது, நீங்கள் அதைத் தேர்வு செய்தால் மட்டும் உங்கள் PAN, முகவரி கேட்போம்.',
           ),
           p(
-            'Card, UPI and bank details are entered on Cashfree, our payment provider. We never see or store them.',
-            'கார்டு, UPI, வங்கி விவரங்களை நீங்கள் Cashfree-இல் (நாங்கள் பயன்படுத்தும் பணம் செலுத்தும் நிறுவனம்) மட்டுமே போடுவீர்கள். அவற்றை நாங்கள் பார்ப்பதும் இல்லை, வைத்துக்கொள்வதும் இல்லை.',
+            'Card, UPI and bank details are entered on Cashfree, our payment provider, or in your own UPI app when you pay by the trust’s QR code. We never see or store them. If you send us a UPI reference number (UTR) on WhatsApp, we use it only to find your payment and send your acknowledgement.',
+            'கார்டு, UPI, வங்கி விவரங்களை நீங்கள் Cashfree-இல் (நாங்கள் பயன்படுத்தும் பணம் செலுத்தும் நிறுவனம்), அல்லது அறக்கட்டளையின் QR குறியீட்டில் செலுத்தும்போது உங்கள் சொந்த UPI செயலியில் மட்டுமே போடுவீர்கள். அவற்றை நாங்கள் பார்ப்பதும் இல்லை, வைத்துக்கொள்வதும் இல்லை. WhatsApp-இல் நீங்கள் UPI குறிப்பு எண்ணை (UTR) அனுப்பினால், உங்கள் பணத்தைக் கண்டுபிடித்து ஒப்புகை அனுப்ப மட்டுமே அதைப் பயன்படுத்துவோம்.',
           ),
         ],
       },
@@ -196,8 +196,8 @@ export const POLICIES: Record<PolicyId, Policy> = {
             'நன்கொடை என்பது ₹1 முதல் நீங்களாக விரும்பிக் கொடுப்பது. அது எந்தப் பொருளுக்கோ சேவைக்கோ கொடுக்கும் விலை இல்லை; அதற்குப் பதிலாக எதுவும் தரப்படாது.',
           ),
           p(
-            'A donation is complete only when our server has verified the payment with Cashfree. A payment screen, QR scan, UTR number or screenshot is not proof of payment.',
-            'பணம் வந்ததை Cashfree-இடம் நாங்கள் சரிபார்த்த பிறகுதான் நன்கொடை முடிந்ததாகும். பணம் செலுத்திய திரை, QR ஸ்கேன், UTR எண், திரைப் படம் — இவை பணம் வந்ததற்கான சான்று ஆகாது.',
+            'A donation is complete only when the money has reached the trust: for an online payment, when our server has verified it with Cashfree; for a UPI payment to the trust’s QR code or UPI ID, when it shows in the trust’s bank account. A payment screen, QR scan, UTR number or screenshot helps us find a payment but is not proof of payment.',
+            'பணம் அறக்கட்டளைக்கு வந்த பிறகுதான் நன்கொடை முடிந்ததாகும்: இணையம் வழியாகச் செலுத்தினால், அதை Cashfree-இடம் எங்கள் சர்வர் சரிபார்த்த பிறகு; அறக்கட்டளையின் QR குறியீடு அல்லது UPI ID-க்கு UPI மூலம் செலுத்தினால், அது அறக்கட்டளையின் வங்கிக் கணக்கில் வந்த பிறகு. பணம் செலுத்திய திரை, QR ஸ்கேன், UTR எண், திரைப் படம் — இவை பணத்தைக் கண்டுபிடிக்க உதவும்; ஆனால் பணம் வந்ததற்கான சான்று ஆகாது.',
           ),
           p(
             'We do not charge donors any fee.',

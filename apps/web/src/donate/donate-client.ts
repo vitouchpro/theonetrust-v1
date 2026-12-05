@@ -315,7 +315,8 @@ export function createApiDonateClient(
  * Dev/e2e simulation of the Cashfree flow. Tests choose the outcome with `window.__donateMock`:
  * 'success' (default: paid), 'pending' (confirmed by the re-check), 'stuck' (stays pending),
  * 'fail' (the server says FAILED), 'redirect' (the pop-up could not open, the page moves),
- * 'window-fail' (the payment window could not load), 'start-fail', 'no-receipt'.
+ * 'window-fail' (the payment window could not load), 'start-fail', 'no-receipt', 'off' (online
+ * payments switched off: the pop-up shows the UPI QR or the contact buttons, #160).
  * The older 'cashfree…' names (Phase 5) still work: 'cashfree-pending' = 'pending', and so on.
  */
 export function createMockDonateClient(delayMs = 200): DonateClient {
@@ -325,7 +326,10 @@ export function createMockDonateClient(delayMs = 200): DonateClient {
   };
   const wait = <T>(value: T) => new Promise<T>((r) => setTimeout(() => r(value), delayMs));
   return {
-    acceptsDonations: true,
+    /** 'off' simulates online payments switched off (UPI QR / contact mode, #160). */
+    get acceptsDonations() {
+      return scenario() !== 'off';
+    },
     estimate: () =>
       wait({
         minPaise: 100,

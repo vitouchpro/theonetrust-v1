@@ -17,6 +17,9 @@ export interface ExploreTab {
 export interface Step {
   title: Bilingual;
   body: Bilingual;
+  /** Title and body while online payments are off: UPI QR or contact only (#160). */
+  titleByMode?: Partial<Record<'upi' | 'closed', Bilingual>>;
+  byMode?: Partial<Record<'upi' | 'closed', Bilingual>>;
 }
 
 export const HOME_TEXT = {
@@ -83,6 +86,16 @@ export const HOME_TEXT = {
     en: 'Choose an amount or type your own (from ₹1). Pay by UPI, card or netbanking — the payment opens in a secure window on this page.',
     ta: 'ஒரு தொகையைத் தேர்வு செய்யலாம், அல்லது நீங்களே எழுதலாம் (₹1 முதல்). UPI, கார்டு, நெட்பேங்கிங் — எதில் வேண்டுமானாலும் இதே பக்கத்தில் பாதுகாப்பாகச் செலுத்தலாம்.',
   },
+  /** Same paragraph while online payments are off and the trust's UPI QR is shown (#160). */
+  donateBodyUpi: {
+    en: 'Choose an amount or type your own. Then scan the trust’s UPI QR code with any UPI app — the money goes straight to the trust’s account.',
+    ta: 'ஒரு தொகையைத் தேர்வு செய்யலாம், அல்லது நீங்களே எழுதலாம். பிறகு அறக்கட்டளையின் UPI QR குறியீட்டை எந்த UPI செயலியிலும் ஸ்கேன் செய்யலாம் — பணம் நேரடியாக அறக்கட்டளையின் கணக்குக்கே போகும்.',
+  },
+  /** …and while no online route is open at all. */
+  donateBodyClosed: {
+    en: 'Online payments are not switched on yet. To give now, please call or WhatsApp the trust.',
+    ta: 'இணையம் வழியாகப் பணம் செலுத்தும் வசதி இன்னும் தொடங்கவில்லை. இப்போதே கொடுக்க, அறக்கட்டளையை அழைக்கலாம் அல்லது WhatsApp செய்யலாம்.',
+  },
   donateOther: { en: 'Other amount', ta: 'வேறு தொகை' },
   donateNow: { en: 'Donate now', ta: 'அன்புடன் உதவுங்கள்' },
   smallAct: { en: 'Small act, big change', ta: 'சிறு உதவி, பெரிய மாற்றம்' },
@@ -133,6 +146,12 @@ export const STEPS: Step[] = [
       en: 'Education, health, food, elders — or the general fund.',
       ta: 'கல்வி, மருத்துவம், உணவு, முதியவர்கள் — அல்லது பொது நிதி.',
     },
+    byMode: {
+      upi: {
+        en: 'Education, health, food, elders — or the general fund. Tell us when you send the payment details.',
+        ta: 'கல்வி, மருத்துவம், உணவு, முதியவர்கள் — அல்லது பொது நிதி. பணம் அனுப்பிய விவரங்களை அனுப்பும்போது சொல்லலாம்.',
+      },
+    },
   },
   {
     title: { en: 'Pick an amount', ta: 'தொகையைத் தேர்வு செய்யலாம்' },
@@ -143,9 +162,22 @@ export const STEPS: Step[] = [
   },
   {
     title: { en: 'Pay securely', ta: 'பாதுகாப்பாகச் செலுத்தலாம்' },
+    titleByMode: {
+      closed: { en: 'Contact the trust', ta: 'அறக்கட்டளையைத் தொடர்பு கொள்ளலாம்' },
+    },
     body: {
       en: 'UPI, card or netbanking through Cashfree.',
       ta: 'Cashfree வழியாக UPI, கார்டு, நெட்பேங்கிங்.',
+    },
+    byMode: {
+      upi: {
+        en: 'Scan the trust’s UPI QR code with any UPI app.',
+        ta: 'அறக்கட்டளையின் UPI QR குறியீட்டை எந்த UPI செயலியிலும் ஸ்கேன் செய்யலாம்.',
+      },
+      closed: {
+        en: 'Call or WhatsApp the trust — online payments open soon.',
+        ta: 'அறக்கட்டளையை அழைக்கலாம் அல்லது WhatsApp செய்யலாம் — இணையம் வழியாகச் செலுத்தும் வசதி சீக்கிரம் வரும்.',
+      },
     },
   },
   {

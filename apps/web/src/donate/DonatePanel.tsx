@@ -30,6 +30,8 @@ import {
   type CheckoutOutcome,
 } from './donate-client.ts';
 import { TaxOptInFields } from './TaxOptInFields.tsx';
+import { paymentMode, useUpiPayee } from './upi.ts';
+import { ContactToGive, UpiPanel } from './UpiPanel.tsx';
 import {
   DONATE_MESSAGES,
   DONATE_PRESETS_RUPEES,
@@ -146,8 +148,13 @@ function Callout({
 export function DonatePanel({ programmes: injected }: { programmes?: Programme[] }) {
   const lang = useLang();
   const t = DONATE_MESSAGES[lang];
+  const payee = useUpiPayee();
   const client = useDonateClient();
   const location = useLocation();
+  // A Cashfree return link, or a payment still being checked in this tab, when the panel mounts.
+  const [hadOnlinePayment] = useState(
+    () => returnReference(location.search) !== null || pending.get() !== null,
+  );
   const navigate = useNavigate();
   const { draft, updateDraft } = useDonationDraft();
   const live = usePublicContent(lang);
@@ -511,11 +518,37 @@ export function DonatePanel({ programmes: injected }: { programmes?: Programme[]
   let body: ReactNode;
   let footer: ReactNode = null;
 
-  if (!client.acceptsDonations) {
+  const mode = paymentMode(client.acceptsDonations, payee);
+
+  if (mode !== 'online' && hadOnlinePayment) {
+    // Back from Cashfree after online payments were switched off: never ask to pay again here.
+    body = (
+      <>
+        {heading(t.returnOffTitle)}
+        <p>{t.returnOffText}</p>
+        <ContactToGive t={t} />
+      </>
+    );
+  } else if (mode === 'upi' && payee) {
+    // Online payments off (#160): the trust's UPI QR. The Cashfree flow below is unchanged.
+    body = (
+      <>
+        {heading(t.upiTitle)}
+        <UpiPanel
+          payee={payee}
+          amountPaise={gift}
+          onAmountChange={(value) => updateDraft({ amountPaise: value })}
+          lang={lang}
+          t={t}
+        />
+      </>
+    );
+  } else if (mode === 'closed') {
     body = (
       <>
         {heading(t.closedTitle)}
         <p>{t.closedText}</p>
+        <ContactToGive t={t} />
       </>
     );
   } else if (screen === 'confirming') {
